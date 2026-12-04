@@ -21,7 +21,7 @@
         "offset_x": 0,
         "offset_y": 0
       },
-      "width": "6 + 147 + 1",
+      "width": "6 + 147 + if(providers.claude.enabled && accounts.claude.account_1.name != '', 3 + 6 + 147, 0) + 1",
       "height": "46",
       "background": {
         "type": "none"
@@ -687,7 +687,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-session-hearts",
-          "width": "117/2/100 * claude.session.remaining",
+          "width": "117/2/100 * accounts.claude.default.session.remaining",
           "height": "13",
           "background": {
             "type": "none"
@@ -733,7 +733,7 @@
             "horizontal": "right",
             "vertical": "top"
           },
-          "width": "117/2/100 * claude.session.percentage",
+          "width": "117/2/100 * accounts.claude.default.session.percentage",
           "height": "13",
           "background": {
             "type": "none"
@@ -793,7 +793,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "{active.session.remaining:percent} • {active.session.reset.seconds:duration}",
+            "template": "{accounts.claude.default.session.remaining:percent} • {accounts.claude.default.session.reset.seconds:duration}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
@@ -826,7 +826,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "{claude.session.display:usage_line}",
+            "template": "{accounts.claude.default.session.display:usage_line}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
@@ -866,7 +866,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-weekly-hearts",
-          "width": "117/2/100 * claude.weekly.remaining",
+          "width": "117/2/100 * accounts.claude.default.weekly.remaining",
           "height": "13",
           "background": {
             "type": "none"
@@ -912,7 +912,7 @@
             "horizontal": "right",
             "vertical": "top"
           },
-          "width": "117/2/100 * claude.weekly.percentage",
+          "width": "117/2/100 * accounts.claude.default.weekly.percentage",
           "height": "13",
           "background": {
             "type": "none"
@@ -955,12 +955,12 @@
         {
           "id": "claude-session-pace-under",
           "name": "Session pace under: green spare hearts",
-          "render": "claude.session.reset.seconds > 0 && claude.session.remaining > clamp(100 * claude.session.reset.seconds / 18000, 0, 100)",
+          "render": "accounts.claude.default.session.reset.seconds > 0 && accounts.claude.default.session.remaining > clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100)",
           "visibility": "100",
           "parent": "claude-session-hearts",
-          "x": "117/2/100 * clamp(100 * claude.session.reset.seconds / 18000, 0, 100)",
+          "x": "117/2/100 * clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100)",
           "y": "0",
-          "width": "117/2/100 * (claude.session.remaining - clamp(100 * claude.session.reset.seconds / 18000, 0, 100))",
+          "width": "117/2/100 * (accounts.claude.default.session.remaining - clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100))",
           "height": "13",
           "background": {
             "type": "none"
@@ -980,7 +980,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-session-pace-under",
-          "x": "0 - 117/2/100 * clamp(100 * claude.session.reset.seconds / 18000, 0, 100)",
+          "x": "0 - 117/2/100 * clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100)",
           "y": "0",
           "width": "117",
           "height": "13",
@@ -1001,12 +1001,12 @@
         {
           "id": "claude-session-pace-over",
           "name": "Session pace over: gold too-fast hearts",
-          "render": "claude.session.reset.seconds > 0 && claude.session.remaining < clamp(100 * claude.session.reset.seconds / 18000, 0, 100)",
+          "render": "accounts.claude.default.session.reset.seconds > 0 && accounts.claude.default.session.remaining < clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100)",
           "visibility": "100",
           "parent": "claude-session-hearts",
-          "x": "117/2/100 * claude.session.remaining",
+          "x": "117/2/100 * accounts.claude.default.session.remaining",
           "y": "0",
-          "width": "117/2/100 * (clamp(100 * claude.session.reset.seconds / 18000, 0, 100) - claude.session.remaining)",
+          "width": "117/2/100 * (clamp(100 * accounts.claude.default.session.reset.seconds / 18000, 0, 100) - accounts.claude.default.session.remaining)",
           "height": "13",
           "background": {
             "type": "none"
@@ -1026,7 +1026,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-session-pace-over",
-          "x": "0 - 117/2/100 * claude.session.remaining",
+          "x": "0 - 117/2/100 * accounts.claude.default.session.remaining",
           "y": "0",
           "width": "117",
           "height": "13",
@@ -1047,12 +1047,12 @@
         {
           "id": "claude-weekly-pace-under",
           "name": "Weekly pace under: green spare hearts",
-          "render": "claude.weekly.reset.seconds > 0 && claude.weekly.remaining > clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100)",
+          "render": "accounts.claude.default.weekly.reset.seconds > 0 && accounts.claude.default.weekly.remaining > clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100)",
           "visibility": "100",
           "parent": "claude-weekly-hearts",
-          "x": "117/2/100 * clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100)",
+          "x": "117/2/100 * clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100)",
           "y": "0",
-          "width": "117/2/100 * (claude.weekly.remaining - clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100))",
+          "width": "117/2/100 * (accounts.claude.default.weekly.remaining - clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100))",
           "height": "13",
           "background": {
             "type": "none"
@@ -1072,7 +1072,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-weekly-pace-under",
-          "x": "0 - 117/2/100 * clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100)",
+          "x": "0 - 117/2/100 * clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100)",
           "y": "0",
           "width": "117",
           "height": "13",
@@ -1093,12 +1093,12 @@
         {
           "id": "claude-weekly-pace-over",
           "name": "Weekly pace over: gold too-fast hearts",
-          "render": "claude.weekly.reset.seconds > 0 && claude.weekly.remaining < clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100)",
+          "render": "accounts.claude.default.weekly.reset.seconds > 0 && accounts.claude.default.weekly.remaining < clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100)",
           "visibility": "100",
           "parent": "claude-weekly-hearts",
-          "x": "117/2/100 * claude.weekly.remaining",
+          "x": "117/2/100 * accounts.claude.default.weekly.remaining",
           "y": "0",
-          "width": "117/2/100 * (clamp(100 * claude.weekly.reset.seconds / 604800, 0, 100) - claude.weekly.remaining)",
+          "width": "117/2/100 * (clamp(100 * accounts.claude.default.weekly.reset.seconds / 604800, 0, 100) - accounts.claude.default.weekly.remaining)",
           "height": "13",
           "background": {
             "type": "none"
@@ -1118,7 +1118,7 @@
           "render": "1",
           "visibility": "100",
           "parent": "claude-weekly-pace-over",
-          "x": "0 - 117/2/100 * claude.weekly.remaining",
+          "x": "0 - 117/2/100 * accounts.claude.default.weekly.remaining",
           "y": "0",
           "width": "117",
           "height": "13",
@@ -1139,7 +1139,7 @@
         {
           "id": "claude-weekly-value-dark",
           "name": "dark Claude Code 7-day value",
-          "render": "(system.dark) && !claude.credits.available",
+          "render": "(system.dark) && !accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "x": "63",
@@ -1156,7 +1156,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "{active.weekly.remaining:percent} • {active.weekly.reset.seconds:duration}",
+            "template": "{accounts.claude.default.weekly.remaining:percent} • {accounts.claude.default.weekly.reset.seconds:duration}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
@@ -1172,7 +1172,7 @@
         {
           "id": "claude-weekly-value-light",
           "name": "light Claude Code 7-day value",
-          "render": "(1 - system.dark) && !claude.credits.available",
+          "render": "(1 - system.dark) && !accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "x": "63",
@@ -1189,7 +1189,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "{claude.weekly.display:usage_line}",
+            "template": "{accounts.claude.default.weekly.display:usage_line}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
@@ -1198,6 +1198,827 @@
             "align": "left",
             "color": {
               "color": "#A94F32FF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-wrap",
+          "name": "Claude Code Personal account",
+          "render": "providers.claude.enabled && accounts.claude.account_1.name != ''",
+          "visibility": "100",
+          "parent": "provider-row",
+          "width": "6 + 147",
+          "height": "46",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-divider-dark-left",
+          "name": "Dark divider left (Personal)",
+          "render": "system.dark",
+          "visibility": "100",
+          "y": "10",
+          "width": "2",
+          "height": "25",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#505050FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          },
+          "parent": "claude-personal-wrap"
+        },
+        {
+          "id": "claude-personal-divider-dark-right",
+          "name": "Dark divider right (Personal)",
+          "render": "system.dark",
+          "visibility": "100",
+          "x": "2",
+          "y": "10",
+          "width": "1",
+          "height": "25",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#282828FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          },
+          "parent": "claude-personal-wrap"
+        },
+        {
+          "id": "claude-personal-divider-light-left",
+          "name": "Light divider left (Personal)",
+          "render": "1 - system.dark",
+          "visibility": "100",
+          "y": "10",
+          "width": "2",
+          "height": "25",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#A0A0A0FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          },
+          "parent": "claude-personal-wrap"
+        },
+        {
+          "id": "claude-personal-divider-light-right",
+          "name": "Light divider right (Personal)",
+          "render": "1 - system.dark",
+          "visibility": "100",
+          "x": "2",
+          "y": "10",
+          "width": "1",
+          "height": "25",
+          "background": {
+            "type": "colour",
+            "colour": {
+              "color": "#E6E6E6FF",
+              "opacity": "1"
+            }
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          },
+          "parent": "claude-personal-wrap"
+        },
+        {
+          "id": "claude-personal-provider",
+          "name": "Claude Code provider (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-wrap",
+          "width": "147",
+          "height": "46",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          },
+          "x": "6"
+        },
+        {
+          "id": "claude-personal-session-hearts",
+          "name": "Claude Code session hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "y": "5",
+          "width": "117/2",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-hearts-full",
+          "name": "session full container (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts",
+          "width": "117/2/100 * accounts.claude.account_1.session.remaining",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-hearts-full-img",
+          "name": "session full hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts-full",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-hearts-empty",
+          "name": "session empty container (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts",
+          "anchor": {
+            "horizontal": "right",
+            "vertical": "top"
+          },
+          "width": "117/2/100 * accounts.claude.account_1.session.percentage",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-hearts-empty-img",
+          "name": "session empty hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts-empty",
+          "anchor": {
+            "horizontal": "right",
+            "vertical": "top"
+          },
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-empty-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-value-dark",
+          "name": "dark Claude Code 5-hour value (Personal)",
+          "render": "system.dark",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "5",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{accounts.claude.account_1.session.remaining:percent} • {accounts.claude.account_1.session.reset.seconds:duration}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#F09A7AFF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-session-value-light",
+          "name": "light Claude Code 5-hour value (Personal)",
+          "render": "1 - system.dark",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "5",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{accounts.claude.account_1.session.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#A94F32FF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-weekly-hearts",
+          "name": "Claude Code weekly hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "y": "28",
+          "width": "117/2",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-hearts-full",
+          "name": "weekly full container (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts",
+          "width": "117/2/100 * accounts.claude.account_1.weekly.remaining",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-hearts-full-img",
+          "name": "weekly full hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts-full",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-hearts-empty",
+          "name": "weekly empty container (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts",
+          "anchor": {
+            "horizontal": "right",
+            "vertical": "top"
+          },
+          "width": "117/2/100 * accounts.claude.account_1.weekly.percentage",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-hearts-empty-img",
+          "name": "weekly empty hearts (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts-empty",
+          "anchor": {
+            "horizontal": "right",
+            "vertical": "top"
+          },
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-empty-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-pace-under",
+          "name": "Session pace under: green spare hearts (Personal)",
+          "render": "accounts.claude.account_1.session.reset.seconds > 0 && accounts.claude.account_1.session.remaining > clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100)",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts",
+          "x": "117/2/100 * clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100)",
+          "y": "0",
+          "width": "117/2/100 * (accounts.claude.account_1.session.remaining - clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100))",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-pace-under-img",
+          "name": "Session pace under sprite (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-pace-under",
+          "x": "0 - 117/2/100 * clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100)",
+          "y": "0",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-green-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-pace-over",
+          "name": "Session pace over: gold too-fast hearts (Personal)",
+          "render": "accounts.claude.account_1.session.reset.seconds > 0 && accounts.claude.account_1.session.remaining < clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100)",
+          "visibility": "100",
+          "parent": "claude-personal-session-hearts",
+          "x": "117/2/100 * accounts.claude.account_1.session.remaining",
+          "y": "0",
+          "width": "117/2/100 * (clamp(100 * accounts.claude.account_1.session.reset.seconds / 18000, 0, 100) - accounts.claude.account_1.session.remaining)",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-session-pace-over-img",
+          "name": "Session pace over sprite (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-session-pace-over",
+          "x": "0 - 117/2/100 * accounts.claude.account_1.session.remaining",
+          "y": "0",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-gold-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-pace-under",
+          "name": "Weekly pace under: green spare hearts (Personal)",
+          "render": "accounts.claude.account_1.weekly.reset.seconds > 0 && accounts.claude.account_1.weekly.remaining > clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100)",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts",
+          "x": "117/2/100 * clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100)",
+          "y": "0",
+          "width": "117/2/100 * (accounts.claude.account_1.weekly.remaining - clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100))",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-pace-under-img",
+          "name": "Weekly pace under sprite (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-pace-under",
+          "x": "0 - 117/2/100 * clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100)",
+          "y": "0",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-green-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-pace-over",
+          "name": "Weekly pace over: gold too-fast hearts (Personal)",
+          "render": "accounts.claude.account_1.weekly.reset.seconds > 0 && accounts.claude.account_1.weekly.remaining < clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100)",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-hearts",
+          "x": "117/2/100 * accounts.claude.account_1.weekly.remaining",
+          "y": "0",
+          "width": "117/2/100 * (clamp(100 * accounts.claude.account_1.weekly.reset.seconds / 604800, 0, 100) - accounts.claude.account_1.weekly.remaining)",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-pace-over-img",
+          "name": "Weekly pace over sprite (Personal)",
+          "render": "1",
+          "visibility": "100",
+          "parent": "claude-personal-weekly-pace-over",
+          "x": "0 - 117/2/100 * accounts.claude.account_1.weekly.remaining",
+          "y": "0",
+          "width": "117",
+          "height": "13",
+          "background": {
+            "type": "image",
+            "path": "assets/minecraft-full-gold-hd.png",
+            "fit": "contain"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "none"
+          }
+        },
+        {
+          "id": "claude-personal-weekly-value-dark",
+          "name": "dark Claude Code 7-day value (Personal)",
+          "render": "(system.dark) && !accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "28",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{accounts.claude.account_1.weekly.remaining:percent} • {accounts.claude.account_1.weekly.reset.seconds:duration}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#F09A7AFF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-weekly-value-light",
+          "name": "light Claude Code 7-day value (Personal)",
+          "render": "(1 - system.dark) && !accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "28",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "{accounts.claude.account_1.weekly.display:usage_line}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#A94F32FF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-credits-segments-dark",
+          "name": "dark claude credit overlay (Personal)",
+          "render": "(system.dark) && accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "y": "28",
+          "width": "ceil(10 / max(1, providers.count)) * 11 - 1",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "progress",
+            "value": "accounts.claude.account_1.credits.display",
+            "direction": "left_to_right",
+            "fill": {
+              "color": "#F5A623FF",
+              "opacity": "1"
+            },
+            "track": {
+              "color": "#00000000",
+              "opacity": "0"
+            },
+            "corner_radius": "2",
+            "segments": 10,
+            "segments_expression": "ceil(10 / max(1, providers.count))",
+            "segment_gap": "1"
+          }
+        },
+        {
+          "id": "claude-personal-credits-value-dark",
+          "name": "dark claude credit balance (Personal)",
+          "render": "(system.dark) && accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "28",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "${accounts.claude.account_1.credits.balance:0.00}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#F5A623FF",
+              "opacity": "1"
+            }
+          }
+        },
+        {
+          "id": "claude-personal-credits-segments-light",
+          "name": "light claude credit overlay (Personal)",
+          "render": "(1 - system.dark) && accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "y": "28",
+          "width": "ceil(10 / max(1, providers.count)) * 11 - 1",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "progress",
+            "value": "accounts.claude.account_1.credits.display",
+            "direction": "left_to_right",
+            "fill": {
+              "color": "#C77700FF",
+              "opacity": "1"
+            },
+            "track": {
+              "color": "#00000000",
+              "opacity": "0"
+            },
+            "corner_radius": "2",
+            "segments": 10,
+            "segments_expression": "ceil(10 / max(1, providers.count))",
+            "segment_gap": "1"
+          }
+        },
+        {
+          "id": "claude-personal-credits-value-light",
+          "name": "light claude credit balance (Personal)",
+          "render": "(1 - system.dark) && accounts.claude.account_1.credits.available",
+          "visibility": "100",
+          "parent": "claude-personal-provider",
+          "x": "63",
+          "y": "28",
+          "width": "84",
+          "height": "13",
+          "background": {
+            "type": "none"
+          },
+          "border": null,
+          "corner_radius": "0",
+          "layout": "freeform",
+          "align": "start",
+          "gap": "0",
+          "content": {
+            "type": "text",
+            "template": "${accounts.claude.account_1.credits.balance:0.00}",
+            "font_family": "Segoe UI",
+            "font_size": "12",
+            "weight": "medium",
+            "rendering": "clear_type",
+            "contrast": "1",
+            "align": "left",
+            "color": {
+              "color": "#C77700FF",
               "opacity": "1"
             }
           }
@@ -2081,7 +2902,7 @@
         {
           "id": "claude-credits-segments-dark",
           "name": "dark claude credit overlay",
-          "render": "(system.dark) && claude.credits.available",
+          "render": "(system.dark) && accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "y": "28",
@@ -2097,7 +2918,7 @@
           "gap": "0",
           "content": {
             "type": "progress",
-            "value": "claude.credits.display",
+            "value": "accounts.claude.default.credits.display",
             "direction": "left_to_right",
             "fill": {
               "color": "#F5A623FF",
@@ -2116,7 +2937,7 @@
         {
           "id": "claude-credits-value-dark",
           "name": "dark claude credit balance",
-          "render": "(system.dark) && claude.credits.available",
+          "render": "(system.dark) && accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "x": "63",
@@ -2133,7 +2954,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "${claude.credits.balance:0.00}",
+            "template": "${accounts.claude.default.credits.balance:0.00}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
@@ -2149,7 +2970,7 @@
         {
           "id": "claude-credits-segments-light",
           "name": "light claude credit overlay",
-          "render": "(1 - system.dark) && claude.credits.available",
+          "render": "(1 - system.dark) && accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "y": "28",
@@ -2165,7 +2986,7 @@
           "gap": "0",
           "content": {
             "type": "progress",
-            "value": "claude.credits.display",
+            "value": "accounts.claude.default.credits.display",
             "direction": "left_to_right",
             "fill": {
               "color": "#C77700FF",
@@ -2184,7 +3005,7 @@
         {
           "id": "claude-credits-value-light",
           "name": "light claude credit balance",
-          "render": "(1 - system.dark) && claude.credits.available",
+          "render": "(1 - system.dark) && accounts.claude.default.credits.available",
           "visibility": "100",
           "parent": "claude-provider",
           "x": "63",
@@ -2201,7 +3022,7 @@
           "gap": "0",
           "content": {
             "type": "text",
-            "template": "${claude.credits.balance:0.00}",
+            "template": "${accounts.claude.default.credits.balance:0.00}",
             "font_family": "Segoe UI",
             "font_size": "12",
             "weight": "medium",
